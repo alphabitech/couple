@@ -1,7 +1,7 @@
 {
   "App": {
     "name": "couple",
-    "version": "1.8.9"
+    "version": "1.8.12"
   },
   "documents": {
     "Entity:Module": {
@@ -11,21 +11,22 @@
       "__app__": "loopar"
     },
     "App:couple": {
-      "type": "Web App",
       "name": "couple",
       "description": "Couple Hard Woods Floor",
-      "version": "1.8.9",
+      "version": "1.8.12",
       "autor": "alfredrz2012@gmail.com",
       "icon": "Hammer",
-      "gap": "",
-      "col_padding": "",
       "logo": "[{\"name\":\"logo-dark-mob_lnskwk.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011783/logo-dark-mob_lnskwk.png\"}]",
       "logo_dark": "[{\"name\":\"logo-dark_frxxqg.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011777/logo-dark_frxxqg.png\"}]",
       "logo_mini": "[{\"name\":\"logo-dark-mob_lnskwk.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011783/logo-dark-mob_lnskwk.png\"}]",
       "logo_mini_dark": "[{\"name\":\"logo-dark_frxxqg.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011777/logo-dark_frxxqg.png\"}]",
       "favicon": "[{\"name\":\"favicon_ghpito.ico\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1766121375/favicon_ghpito.ico\"}]",
+      "info": "",
+      "has_website": 1,
       "logo_width": 100,
       "logo_height": "55",
+      "gap": "",
+      "col_padding": "",
       "has_footer": 1,
       "footer": "<div style=\"display: flex; flex-wrap: wrap; justify-content: space-between; padding: 40px 20px; color: inherit; gap: 30px;\">\r\n  <div style=\"flex: 1; min-width: 280px;\">\r\n    ### 🏠 Coople Hardwood Floors\r\n\r\n    We transform spaces with the highest quality hardwood flooring. Over 15 years of experience in professional installation, repair, and finishing.\r\n\r\n    📍 **Location:** Boston, MA\r\n    📞 **Phone:** (857)-253-1930\r\n    ✉️ **Email:** [couple.ramirez@yahoo.com](mailto\\:couple.ramirez@yahoo.com)\r\n\r\n    **Business Hours:**\r\n    Mon - Sat 8:00 AM - 4:00 PM\r\n  </div>\r\n\r\n  <div style=\"flex: 1; min-width: 280px;\">\r\n    ### 🔨 Our Services\r\n\r\n    * Solid hardwood floor installation\r\n    * Engineered & laminate flooring\r\n    * Sanding & refinishing\r\n    * Repair & restoration\r\n    * Custom finishes & staining\r\n    * Free estimates\r\n  </div>\r\n</div>",
       "has_copyright": 1,
@@ -39,8 +40,8 @@
       "menu_items": [
         {
           "parent_document": "App",
-          "__document_status__": "'Active'",
-          "name": "v1udxT8l927j002",
+          "__document_status__": "Active",
+          "name": "Nu8m7kvrtj9s2n8",
           "page": "Couple Home",
           "link": "Home",
           "parent_menu": null,
@@ -51,8 +52,8 @@
         },
         {
           "parent_document": "App",
-          "__document_status__": "'Active'",
-          "name": "f77oFwx0vQt1DHY",
+          "__document_status__": "Active",
+          "name": "G2T1Sa6qX1x13Lc",
           "page": "Couple About",
           "link": "About",
           "parent_menu": null,
@@ -63,8 +64,8 @@
         },
         {
           "parent_document": "App",
-          "__document_status__": "'Active'",
-          "name": "WgPHi01aIlq7Br8",
+          "__document_status__": "Active",
+          "name": "L4Bb8541WIdhE0t",
           "page": "Couple Services",
           "link": "Services",
           "parent_menu": null,
@@ -75,8 +76,8 @@
         },
         {
           "parent_document": "App",
-          "__document_status__": "'Active'",
-          "name": "Rvp270F8U81mnVy",
+          "__document_status__": "Active",
+          "name": "VTHMSrPWvKZ31s4",
           "page": "Couple Galery",
           "link": "Galery",
           "parent_menu": null,
@@ -87,8 +88,8 @@
         },
         {
           "parent_document": "App",
-          "__document_status__": "'Active'",
-          "name": "m6C91OVgeYtPNcb",
+          "__document_status__": "Active",
+          "name": "vMvVqciX4an7eIE",
           "page": "Couple Estimate",
           "link": "Get a Quote",
           "parent_menu": null,
@@ -99,8 +100,8 @@
         },
         {
           "parent_document": "App",
-          "__document_status__": "'Active'",
-          "name": "Q0l7mDOW82GJnP8",
+          "__document_status__": "Active",
+          "name": "YbIW8d5hURL7m83",
           "page": "Couple Contact",
           "link": "Contact",
           "parent_menu": null,
@@ -111,8 +112,8 @@
         },
         {
           "parent_document": "App",
-          "__document_status__": "'Active'",
-          "name": "DO8DrJYR10jGA6I",
+          "__document_status__": "Active",
+          "name": "pFN1sojXH1hW3JE",
           "page": "Couple Project",
           "link": "Projects",
           "parent_menu": null,
@@ -123,8 +124,8 @@
         },
         {
           "parent_document": "App",
-          "__document_status__": "'Active'",
-          "name": "A0XihuYNWGc0123",
+          "__document_status__": "Active",
+          "name": "WbL0hg6tj13u1OW",
           "page": "Couple Review",
           "link": "Reviews",
           "parent_menu": null,
@@ -134,22 +135,12 @@
           "router_only": 0
         }
       ],
-      "menu_actions": [],
-      "info": ""
-    },
-    "Entity:Module Group": {
-      "__app__": "loopar"
-    },
-    "Module Group:modules": {
-      "name": "modules",
-      "description": "Modules",
-      "in_sidebar": 1
+      "menu_actions": []
     },
     "Module:couple": {
       "name": "couple",
       "description": "couple",
       "app_name": "couple",
-      "module_group": "modules",
       "icon": "Hammer",
       "in_sidebar": 1
     },
@@ -210,6 +201,37 @@
     "Page Builder:Couple Services": {
       "__root__": "/apps/couple/modules/couple/pages/couple-services"
     },
+    "Builder:Print Format Builder": {
+      "__app__": "loopar"
+    },
+    "Entity:Letterhead": {
+      "__app__": "loopar"
+    },
+    "Letterhead:Couple Hardwood Floors": {
+      "name": "Couple Hardwood Floors",
+      "company_name": "Couple Hardwood Floors",
+      "is_default": 1
+    },
+    "Print Format Builder:Couple Quote Customer": {
+      "__root__": "/apps/couple/modules/couple/print-formats/couple-quote-customer"
+    },
+    "Entity:Role": {
+      "__app__": "loopar"
+    },
+    "Role:Couple Manager": {
+      "name": "Couple Manager",
+      "app": "couple",
+      "is_system_role": 1,
+      "disabled": 0,
+      "description": "Full access to every document of the Couple app, nothing else of the system."
+    },
+    "Role:Couple User": {
+      "name": "Couple User",
+      "app": "couple",
+      "is_system_role": 1,
+      "disabled": 0,
+      "description": "Reads everything in the Couple app; creates and edits only its own records."
+    },
     "Entity:Project": {
       "__app__": "loopar"
     },
@@ -217,20 +239,21 @@
       "__app__": "loopar"
     },
     "App:loopar": {
-      "type": "Desk App",
       "name": "loopar",
       "description": "Loopar",
-      "version": "7.0.27",
+      "version": "7.2.2",
       "autor": "Administrator",
       "icon": "Infinity",
-      "gap": "",
-      "col_padding": "p-2",
       "logo": "[{\"name\":\"logo.svg\",\"size\":17901,\"type\":\"image\",\"src\":\"/assets/public/logo.svg\"}]",
       "logo_dark": "[{\"name\":\"logo.svg\",\"size\":17901,\"type\":\"image\",\"src\":\"/assets/public/logo.svg\"}]",
       "logo_mini": "[]",
       "logo_mini_dark": "[]",
       "favicon": "[]",
+      "info": "Loopar Javascript Drag and Drop Framework",
+      "has_website": 0,
       "logo_height": "",
+      "gap": "",
+      "col_padding": "p-2",
       "has_footer": 0,
       "footer": "\"\"",
       "has_copyright": 0,
@@ -240,8 +263,7 @@
       "solid": 0,
       "opacity": "",
       "menu_items": [],
-      "menu_actions": [],
-      "info": "Loopar Javascript Drag and Drop Framework"
+      "menu_actions": []
     },
     "Project Category:Installation": {
       "name": "Installation",
@@ -264,8 +286,8 @@
       "description": "Installation of the entire floor, three-quarters hallway and kitchen, sanding and application of polyurethane.",
       "cover_image": "[{\"name\":\"IMG_3092.JPEG\",\"size\":653189,\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dxwex1ys6/image/upload/v1779326060/loopar/couple/couple/public/IMG_3092_l6nkan.jpg\"}]",
       "images": "[{\"name\":\"IMG_3092.JPEG\",\"size\":653189,\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dxwex1ys6/image/upload/v1779326060/loopar/couple/couple/public/IMG_3092_l6nkan.jpg\"},{\"name\":\"IMG_3094.JPEG\",\"size\":640950,\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dxwex1ys6/image/upload/v1779327536/loopar/couple/couple/public/IMG_3094_xdl7cl.jpg\"},{\"name\":\"IMG_3095.JPEG\",\"size\":789325,\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dxwex1ys6/image/upload/v1779327536/loopar/couple/couple/public/IMG_3095_yxigl7.jpg\"},{\"name\":\"IMG_3098.JPEG\",\"size\":694760,\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dxwex1ys6/image/upload/v1779327537/loopar/couple/couple/public/IMG_3098_fl5u7c.jpg\"}]",
-      "start_date": "2026-04-26",
-      "end_date": "2026-04-26",
+      "start_date": "2026-04-24",
+      "end_date": "2026-04-24",
       "client": "Tatiana Construction",
       "external_url": "",
       "tags": ""
