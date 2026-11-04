@@ -1,7 +1,7 @@
 {
   "App": {
     "name": "couple",
-    "version": "1.8.12"
+    "version": "1.9.0"
   },
   "documents": {
     "Entity:Module": {
@@ -13,7 +13,7 @@
     "App:couple": {
       "name": "couple",
       "description": "Couple Hard Woods Floor",
-      "version": "1.8.12",
+      "version": "1.9.0",
       "autor": "alfredrz2012@gmail.com",
       "icon": "Hammer",
       "logo": "[{\"name\":\"logo-dark-mob_lnskwk.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011783/logo-dark-mob_lnskwk.png\"}]",

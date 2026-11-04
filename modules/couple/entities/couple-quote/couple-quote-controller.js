@@ -1,7 +1,8 @@
 
 'use strict';
 
-import {BaseController, loopar, Op} from 'loopar';
+import {BaseController, loopar, Op, portalIdentity} from 'loopar';
+import {createCustomer} from '../../../../../loopar/modules/crm/customers.js';
 import {botContext, verifyCaptcha} from 'loopar/core/document/web-form.js';
 import {loadCatalog} from './couple-quote.js';
 import {num} from '../../pricing-engine.js';
@@ -9,24 +10,30 @@ import {num} from '../../pricing-engine.js';
 /**
  * Public surface for the website quote calculator.
  *   getCatalog → categories + works visible on the web, plus project rules
- *   submit     → creates (or reuses by email) a Couple Customer and a Draft Couple Quote
+ *   submit     → reuses (by email) or creates the core Customer and its Couple
+ *                Customer, then creates a Draft Couple Quote
  */
+/** Options of Couple Customer.client_category. */
+const CLIENT_CATEGORIES = ['Homeowner', 'Contractor', 'Property Manager', 'Realtor', 'Other'];
+
 export default class CoupleQuoteController extends BaseController {
   static publicActions = ['getCatalog', 'submit'];
 
   // ---- Ownership pilot ------------------------------------------------------
   // A quote is not "created by" the customer (the desk or the public form
-  // creates it): its owner is the Couple Customer it belongs to, matched to
-  // the logged-in User by email. Used only when a grant on Couple Quote has
-  // scope 'own' (e.g. role "Web User" → Couple Quote:view/list own).
+  // creates it): its owner is the Couple Customer it belongs to. The logged-in
+  // User reaches it through the core portal chain (User → Customer Contact →
+  // Customer, see loopar/core/auth/customer-scope.js) and then the Couple
+  // Customers that extend those Customers — never by matching emails. Used
+  // only when a grant on Couple Quote has scope 'own' (e.g. role "Web User" →
+  // Couple Quote:view/list own).
   static ownerField = 'customer';
 
   async #customerNamesOf(user) {
     if (!user) return [];
-    const email = String(await loopar.db.getValue('User', 'email', user, {ifNotFound: null}) ?? '')
-      .trim().toLowerCase();
-    if (!email) return [];
-    const rows = await loopar.db.getAll('Couple Customer', ['name'], {email});
+    const {customers} = await portalIdentity(user);
+    if (!customers.length) return [];
+    const rows = await loopar.db.getAll('Couple Customer', ['name'], {customer: {[Op.in]: [...customers]}});
     return rows.map(r => r.name);
   }
 
@@ -103,27 +110,46 @@ export default class CoupleQuoteController extends BaseController {
     return await this.success('Quote request received');
   }
 
-  /** getDoc only filters by `name` — look customers up by email through getAll. */
+  /**
+   * Couple Customer for a website submission. The shared data (name, email,
+   * phone, address) goes to the core Customer; an existing Customer with the
+   * same email is reused (getAll: getDoc only filters by `name`), and gets a
+   * Couple Customer if it has none yet.
+   */
   async #resolveCustomer(data) {
-    const email = String(data.email || '').trim().toLowerCase();
+    const text = (v, max = 200) => String(v ?? '').trim().replace(/<[^>]*>/g, '').slice(0, max);
+    const email = text(data.email, 200).toLowerCase();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) loopar.throw('Invalid email address');
 
+    let customer = null;
     if (email) {
-      const found = await loopar.db.getAll('Couple Customer', {fields: ['name'], filter: {email}});
-      if (found?.length) return found[0].name;
+      const found = await loopar.db.getAll('Customer', ['name'], {email: email});
+      customer = found[0]?.name ?? null;
     }
 
-    const customer = await loopar.newDocument('Couple Customer', {
-      full_name: data.full_name || data.customer_name || '',
-      email,
-      phone: data.phone || '',
-      address: data.address || '',
-      city: data.city || '',
-      zip_code: data.zip_code || '',
-      customer_type: data.customer_type || 'Homeowner',
+    if (customer) {
+      const extension = await loopar.db.getAll('Couple Customer', ['name'], {customer});
+      if (extension.length) return extension[0].name;
+    } else {
+      const fullName = text(data.full_name || data.customer_name, 140);
+      if (!fullName) loopar.throw('Full Name is required');
+      customer = await createCustomer({
+        customer_name: fullName,
+        customer_type: 'Individual',
+        email: email || undefined,
+        phone: text(data.phone, 40) || undefined,
+        address: text(data.address) || undefined,
+        city: text(data.city, 80) || undefined,
+        zip_code: text(data.zip_code, 20) || undefined
+      });
+    }
+
+    const coupleCustomer = await loopar.newDocument('Couple Customer', {
+      customer,
+      client_category: CLIENT_CATEGORIES.includes(data.client_category) ? data.client_category : 'Homeowner',
       source: 'Website'
     });
-
-    await customer.save();
-    return customer.name;
+    await coupleCustomer.save();
+    return coupleCustomer.name;
   }
 }
