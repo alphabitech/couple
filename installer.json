@@ -1,7 +1,7 @@
 {
   "App": {
     "name": "couple",
-    "version": "1.11.3"
+    "version": "1.11.4"
   },
   "documents": {
     "Entity:Module": {
@@ -13,7 +13,7 @@
     "App:couple": {
       "name": "couple",
       "description": "Couple Hard Woods Floor",
-      "version": "1.11.3",
+      "version": "1.11.4",
       "autor": "alfredrz2012@gmail.com",
       "icon": "Hammer",
       "is_template": 0,
@@ -135,17 +135,7 @@
           "__position__": 6
         }
       ],
-      "menu_actions": [
-        {
-          "parent_document": "App",
-          "name": "F2j1W8rJQTx25aA",
-          "__document_status__": "Active",
-          "icon": "Calculator",
-          "action": "/get-a-quote",
-          "__position__": 0,
-          "label": "Free Quote"
-        }
-      ],
+      "menu_actions": [],
       "theme": "{\"theme\":\"custom\",\"darkMode\":\"auto\",\"darkIntensity\":0.15,\"darkCustomColor\":\"#0d0a08\",\"includeTitles\":true,\"brand\":{\"primary\":\"#6b4226\",\"accent\":\"#d9a86c\",\"background\":\"#faf6f0\",\"foreground\":\"#2e241d\"}}"
     },
     "Module:couple": {
