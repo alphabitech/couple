@@ -1,7 +1,7 @@
 {
   "App": {
     "name": "couple",
-    "version": "1.9.0"
+    "version": "1.11.2"
   },
   "documents": {
     "Entity:Module": {
@@ -13,9 +13,10 @@
     "App:couple": {
       "name": "couple",
       "description": "Couple Hard Woods Floor",
-      "version": "1.9.0",
+      "version": "1.11.2",
       "autor": "alfredrz2012@gmail.com",
       "icon": "Hammer",
+      "is_template": 0,
       "logo": "[{\"name\":\"logo-dark-mob_lnskwk.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011783/logo-dark-mob_lnskwk.png\"}]",
       "logo_dark": "[{\"name\":\"logo-dark_frxxqg.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011777/logo-dark_frxxqg.png\"}]",
       "logo_mini": "[{\"name\":\"logo-dark-mob_lnskwk.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011783/logo-dark-mob_lnskwk.png\"}]",
@@ -28,9 +29,9 @@
       "gap": "",
       "col_padding": "",
       "has_footer": 1,
-      "footer": "<div style=\"display: flex; flex-wrap: wrap; justify-content: space-between; padding: 40px 20px; color: inherit; gap: 30px;\">\r\n  <div style=\"flex: 1; min-width: 280px;\">\r\n    ### 🏠 Coople Hardwood Floors\r\n\r\n    We transform spaces with the highest quality hardwood flooring. Over 15 years of experience in professional installation, repair, and finishing.\r\n\r\n    📍 **Location:** Boston, MA\r\n    📞 **Phone:** (857)-253-1930\r\n    ✉️ **Email:** [couple.ramirez@yahoo.com](mailto\\:couple.ramirez@yahoo.com)\r\n\r\n    **Business Hours:**\r\n    Mon - Sat 8:00 AM - 4:00 PM\r\n  </div>\r\n\r\n  <div style=\"flex: 1; min-width: 280px;\">\r\n    ### 🔨 Our Services\r\n\r\n    * Solid hardwood floor installation\r\n    * Engineered & laminate flooring\r\n    * Sanding & refinishing\r\n    * Repair & restoration\r\n    * Custom finishes & staining\r\n    * Free estimates\r\n  </div>\r\n</div>",
+      "footer": "<div style=\"display: flex; flex-wrap: wrap; justify-content: space-between; padding: 40px 20px 10px; color: inherit; gap: 32px;\">\n  <div style=\"flex: 1.4; min-width: 240px;\">\n    ### Couple Hardwood Floors\n\n    <span style=\"color: hsl(var(--primary)); font-size: 0.8em; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;\">Family-Run · Licensed and Insured · Since 2015</span>\n\n    Hardwood and vinyl flooring installation, dustless sanding, refinishing and repair across Massachusetts, New Hampshire, Rhode Island and Maine.\n  </div>\n\n  <div style=\"flex: 1; min-width: 210px;\">\n    ### Contact\n\n    **Phone:** [(857) 253-1930](tel:+18572531930)<br />\n    **Email:** [info@couplehardwoodfloors.com](mailto:info@couplehardwoodfloors.com)<br />\n    **Based in:** Lynn, MA<br />\n    **Hours:** Mon – Sat, 8:00 AM – 4:00 PM\n  </div>\n\n  <div style=\"flex: 1; min-width: 190px;\">\n    ### Services\n\n    [Hardwood Installation](/services)<br />\n    [Luxury Vinyl Plank](/services)<br />\n    [Sanding and Refinishing](/services)<br />\n    [Custom Staining](/services)<br />\n    [Repair and Restoration](/services)<br />\n    [Stairs and Treads](/services)\n  </div>\n\n  <div style=\"flex: 0.8; min-width: 150px;\">\n    ### Company\n\n    [About Us](/about)<br />\n    [Gallery](/galery)<br />\n    [Projects](/projects)<br />\n    [Reviews](/reviews)<br />\n    [Free Quote](/get-a-quote)<br />\n    [Contact](/contact)\n  </div>\n</div>",
       "has_copyright": 1,
-      "copyright": "<div style=\"text-align: center; padding: 20px; border-top: 1px solid rgba(128,128,128,0.3); color: inherit; font-size: 0.9em;\">\r\n  © 2025 **Coople Hardwood Floors**. All rights reserved. | Licensed & insured in Massachusetts\r\n\r\n  <span style=\"opacity: 0.6; font-size: 0.85em;\">Powered by </span><a href=\"https://loopar.build\" target=\"_blank\" style=\"color: inherit;\">Loopar</a>\r\n</div>",
+      "copyright": "<div style=\"text-align: center; padding: 20px; border-top: 1px solid rgba(128,128,128,0.3); color: inherit; font-size: 0.9em;\">\n  © 2026 **Couple Hardwood Floors**. All rights reserved. · Licensed and insured · Serving MA, NH, RI and ME\n\n  <span style=\"opacity: 0.6; font-size: 0.85em;\">Powered by </span><a href=\"https://loopar.build\" target=\"_blank\" style=\"color: inherit;\">Loopar</a>\n</div>",
       "fixed": 1,
       "logo_position": "left",
       "rounded": "full",
@@ -48,7 +49,8 @@
           "document_parent": null,
           "document_parent_name": null,
           "deleted_at": null,
-          "router_only": 0
+          "router_only": 0,
+          "__position__": 0
         },
         {
           "parent_document": "App",
@@ -60,7 +62,8 @@
           "document_parent": null,
           "document_parent_name": null,
           "deleted_at": null,
-          "router_only": 0
+          "router_only": 0,
+          "__position__": 1
         },
         {
           "parent_document": "App",
@@ -72,7 +75,8 @@
           "document_parent": null,
           "document_parent_name": null,
           "deleted_at": null,
-          "router_only": 0
+          "router_only": 0,
+          "__position__": 2
         },
         {
           "parent_document": "App",
@@ -84,7 +88,8 @@
           "document_parent": null,
           "document_parent_name": null,
           "deleted_at": null,
-          "router_only": 0
+          "router_only": 0,
+          "__position__": 3
         },
         {
           "parent_document": "App",
@@ -96,7 +101,8 @@
           "document_parent": null,
           "document_parent_name": null,
           "deleted_at": null,
-          "router_only": 0
+          "router_only": 0,
+          "__position__": 4
         },
         {
           "parent_document": "App",
@@ -108,7 +114,8 @@
           "document_parent": null,
           "document_parent_name": null,
           "deleted_at": null,
-          "router_only": 0
+          "router_only": 0,
+          "__position__": 5
         },
         {
           "parent_document": "App",
@@ -120,7 +127,8 @@
           "document_parent": null,
           "document_parent_name": null,
           "deleted_at": null,
-          "router_only": 0
+          "router_only": 0,
+          "__position__": 6
         },
         {
           "parent_document": "App",
@@ -132,10 +140,22 @@
           "document_parent": null,
           "document_parent_name": null,
           "deleted_at": null,
-          "router_only": 0
+          "router_only": 0,
+          "__position__": 7
         }
       ],
-      "menu_actions": []
+      "menu_actions": [
+        {
+          "parent_document": "App",
+          "name": "F2j1W8rJQTx25aA",
+          "__document_status__": "Active",
+          "icon": "Calculator",
+          "action": "/get-a-quote",
+          "__position__": 0,
+          "label": "Free Quote"
+        }
+      ],
+      "theme": "{\"theme\":\"custom\",\"darkMode\":\"auto\",\"darkIntensity\":0.15,\"darkCustomColor\":\"#0d0a08\",\"includeTitles\":true,\"brand\":{\"primary\":\"#6b4226\",\"accent\":\"#d9a86c\",\"background\":\"#faf6f0\",\"foreground\":\"#2e241d\"}}"
     },
     "Module:couple": {
       "name": "couple",
@@ -204,16 +224,11 @@
     "Builder:Print Format Builder": {
       "__app__": "loopar"
     },
-    "Entity:Letterhead": {
-      "__app__": "loopar"
-    },
-    "Letterhead:Couple Hardwood Floors": {
-      "name": "Couple Hardwood Floors",
-      "company_name": "Couple Hardwood Floors",
-      "is_default": 1
-    },
     "Print Format Builder:Couple Quote Customer": {
       "__root__": "/apps/couple/modules/couple/print-formats/couple-quote-customer"
+    },
+    "Entity:Letterhead": {
+      "__app__": "loopar"
     },
     "Entity:Role": {
       "__app__": "loopar"
@@ -237,33 +252,6 @@
     },
     "Entity:Project Category": {
       "__app__": "loopar"
-    },
-    "App:loopar": {
-      "name": "loopar",
-      "description": "Loopar",
-      "version": "7.2.2",
-      "autor": "Administrator",
-      "icon": "Infinity",
-      "logo": "[{\"name\":\"logo.svg\",\"size\":17901,\"type\":\"image\",\"src\":\"/assets/public/logo.svg\"}]",
-      "logo_dark": "[{\"name\":\"logo.svg\",\"size\":17901,\"type\":\"image\",\"src\":\"/assets/public/logo.svg\"}]",
-      "logo_mini": "[]",
-      "logo_mini_dark": "[]",
-      "favicon": "[]",
-      "info": "Loopar Javascript Drag and Drop Framework",
-      "has_website": 0,
-      "logo_height": "",
-      "gap": "",
-      "col_padding": "p-2",
-      "has_footer": 0,
-      "footer": "\"\"",
-      "has_copyright": 0,
-      "copyright": "\"\"",
-      "fixed": 0,
-      "show_user_section": 0,
-      "solid": 0,
-      "opacity": "",
-      "menu_items": [],
-      "menu_actions": []
     },
     "Project Category:Installation": {
       "name": "Installation",
@@ -315,8 +303,9 @@
       "published": 1,
       "featured": 1,
       "order": 1,
-      "summary": "Solid hardwood, engineered, and laminate installations from scratch.",
+      "summary": "Solid hardwood, engineered, laminate and luxury vinyl plank installations from scratch.",
       "icon": "Hammer",
+      "cover_image": "[{\"name\": \"couple-install.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1773430273016-630960da6aa7?auto=format&fit=crop&w=1200&q=80\"}]",
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
@@ -340,6 +329,7 @@
       "order": 2,
       "summary": "Dustless sanding plus 2–3 coats of zero-VOC polyurethane.",
       "icon": "Sparkles",
+      "cover_image": "[{\"name\": \"couple-refinish.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1561297331-a9c00b9c2c44?auto=format&fit=crop&w=1200&q=80\"}]",
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
@@ -363,6 +353,7 @@
       "order": 3,
       "summary": "Board replacement, gap filling, and water-damage restoration.",
       "icon": "Wrench",
+      "cover_image": "[{\"name\": \"couple-repair.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1792630861894-ca28a0ce53e9?auto=format&fit=crop&w=1200&q=80\"}]",
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
@@ -378,6 +369,7 @@
       "order": 4,
       "summary": "Custom color-matching from natural through ebony — sampled in your light.",
       "icon": "Palette",
+      "cover_image": "[{\"name\": \"couple-stain.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1690983322335-ddb0eca0229e?auto=format&fit=crop&w=1200&q=80\"}]",
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
@@ -392,7 +384,7 @@
       "featured": 0,
       "order": 5,
       "summary": "3/4\" white oak, red oak, maple, hickory — site-finished or pre-finished. Proper subfloor moisture testing and expansion gaps for New England humidity swings.",
-      "cover_image": "[{\"name\": \"Solid Hardwood.jpg\", \"type\": \"image\", \"src\": \"https://www.reallycheapfloors.com/media/blog/view-our-products-1050x600.jpg\"}]",
+      "cover_image": "[{\"name\": \"couple-solid-hardwood.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1560185127-2d06c6d08d3d?auto=format&fit=crop&w=1200&q=80\"}]",
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
@@ -407,7 +399,7 @@
       "featured": 0,
       "order": 6,
       "summary": "Multi-ply construction that handles humidity better. Works below-grade, over concrete, and over radiant heat where solid hardwood can't.",
-      "cover_image": "[{\"name\": \"Engineered Hardwood.jpg\", \"type\": \"image\", \"src\": \"https://lumberliquidators.com/cdn/shop/files/10030007_rs.jpg?v=1766562011&width=1500\"}]",
+      "cover_image": "[{\"name\": \"couple-engineered-hardwood.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1783125127010-04a506ad3c12?auto=format&fit=crop&w=1200&q=80\"}]",
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
@@ -422,7 +414,7 @@
       "featured": 0,
       "order": 7,
       "summary": "Classic herringbone, chevron, and parquet layouts. Precise cuts, tight seams, and the patience these floors deserve.",
-      "cover_image": "[{\"name\": \"Herringbone & Patterns.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1567016526105-22da7c13161a?auto=format&fit=crop&w=1200&q=80\"}]",
+      "cover_image": "[{\"name\": \"couple-herringbone-patterns.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1680773525468-eda783c5bfe7?auto=format&fit=crop&w=1200&q=80\"}]",
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
@@ -437,7 +429,7 @@
       "featured": 0,
       "order": 8,
       "summary": "99% dust-capture system that vents directly into a HEPA-filtered vacuum outside. No drop cloths for days, no fine residue settling for weeks.",
-      "cover_image": "[{\"name\": \"Dustless Sanding.jpg\", \"type\": \"image\", \"src\": \"https://www.davesfloorrefinishing.com/wp-content/uploads/2017/05/wood-floor-refinishing-home-Iowa.jpg\"}]",
+      "cover_image": "[{\"name\": \"couple-dustless-sanding.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1561297331-a9c00b9c2c44?auto=format&fit=crop&w=1200&q=80\"}]",
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
@@ -452,7 +444,7 @@
       "featured": 0,
       "order": 9,
       "summary": "Natural, dark walnut, ebony, whitewashed, or a custom color we sample in your room's light. We mix until it's right before any coat goes on.",
-      "cover_image": "[{\"name\": \"Custom Staining.jpg\", \"type\": \"image\", \"src\": \"https://oldetymefloor.com/wp-content/uploads/2023/04/staircases-5.png\"}]",
+      "cover_image": "[{\"name\": \"couple-custom-staining.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1690983322335-ddb0eca0229e?auto=format&fit=crop&w=1200&q=80\"}]",
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
@@ -467,7 +459,7 @@
       "featured": 0,
       "order": 10,
       "summary": "Water-based polyurethane (Bona, Loba) for zero-VOC and fast cure. Oil-based on request for that warm amber glow some clients prefer. Two to three coats either way.",
-      "cover_image": "[{\"name\": \"Water-Based or Oil-Based.jpg\", \"type\": \"image\", \"src\": \"https://hudsonvalleyhardwoodflooring.com/wp-content/uploads/sites/81/2025/05/laying-wooden-flooring-with-adhesive.webp\"}]",
+      "cover_image": "[{\"name\": \"couple-water-based-oil-based.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1575204015311-0fe377370780?auto=format&fit=crop&w=1200&q=80\"}]",
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
@@ -482,7 +474,7 @@
       "featured": 0,
       "order": 11,
       "summary": "Removing damaged boards and weaving in new ones that blend invisibly — feathered transitions, color-matched stain, seamless final finish.",
-      "cover_image": "[{\"name\": \"Board Replacement.jpg\", \"type\": \"image\", \"src\": \"https://cmchardwoodfloors.com/images/wood-floor-repair-after.jpg\"}]",
+      "cover_image": "[{\"name\": \"couple-board-replacement.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1737094662085-7e0db16198e3?auto=format&fit=crop&w=1200&q=80\"}]",
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
@@ -497,7 +489,7 @@
       "featured": 0,
       "order": 12,
       "summary": "Pulling up swollen or cupped boards, drying the subfloor, replacing what can't be saved, then refinishing the section so it disappears into the original.",
-      "cover_image": "[{\"name\": \"Water Damage Repair.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=1200&q=80\"}]",
+      "cover_image": "[{\"name\": \"couple-water-damage-repair.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1792630861888-8dd18579d7f8?auto=format&fit=crop&w=1200&q=80\"}]",
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
@@ -512,7 +504,22 @@
       "featured": 0,
       "order": 13,
       "summary": "Wide-plank pine, century-old oak parquet, gap-filling century-old brownstone floors — restoration work that respects the age and value of older homes.",
-      "cover_image": "[{\"name\": \"Historic Restoration.jpg\", \"type\": \"image\", \"src\": \"https://images.squarespace-cdn.com/content/6441ab97f08b166df4dbdaa0/4b5a5d21-dcc0-4c78-814e-8fa0e61b858a/IMG_6526.jpeg?format=1500w&content-type=image%2Fjpeg\"}]",
+      "cover_image": "[{\"name\": \"couple-historic-restoration.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1200&q=80\"}]",
+      "pricing_model": "hidden",
+      "cta_label": "Get A Free Estimate",
+      "cta_url": "/contact"
+    },
+    "Service:couple-luxury-vinyl-plank": {
+      "name": "couple-luxury-vinyl-plank",
+      "title": "Luxury Vinyl Plank (LVP)",
+      "slug": "luxury-vinyl-plank",
+      "category": "Installation",
+      "app": "couple",
+      "published": 1,
+      "featured": 0,
+      "order": 14,
+      "summary": "Waterproof, scratch-resistant vinyl plank with a realistic wood look. Ideal for kitchens, bathrooms, basements and rentals — installed over a properly leveled subfloor.",
+      "cover_image": "[{\"name\": \"couple-luxury-vinyl-plank.jpg\", \"type\": \"image\", \"src\": \"https://images.unsplash.com/photo-1792628952654-767fda73053c?auto=format&fit=crop&w=1200&q=80\"}]",
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
@@ -525,7 +532,6 @@
     "Entity:Couple Quote": "link",
     "Entity:Couple Quote Line": "link",
     "Entity:Couple Work": "link",
-    "Entity:Couple Work Category": "link",
-    "App:loopar": "link"
+    "Entity:Couple Work Category": "link"
   }
 }
