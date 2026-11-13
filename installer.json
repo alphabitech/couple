@@ -1,7 +1,7 @@
 {
   "App": {
     "name": "couple",
-    "version": "1.11.2"
+    "version": "1.11.3"
   },
   "documents": {
     "Entity:Module": {
@@ -13,10 +13,11 @@
     "App:couple": {
       "name": "couple",
       "description": "Couple Hard Woods Floor",
-      "version": "1.11.2",
+      "version": "1.11.3",
       "autor": "alfredrz2012@gmail.com",
       "icon": "Hammer",
       "is_template": 0,
+      "requires": "",
       "logo": "[{\"name\":\"logo-dark-mob_lnskwk.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011783/logo-dark-mob_lnskwk.png\"}]",
       "logo_dark": "[{\"name\":\"logo-dark_frxxqg.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011777/logo-dark_frxxqg.png\"}]",
       "logo_mini": "[{\"name\":\"logo-dark-mob_lnskwk.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011783/logo-dark-mob_lnskwk.png\"}]",
@@ -26,12 +27,15 @@
       "has_website": 1,
       "logo_width": 100,
       "logo_height": "55",
+      "default_language": "en",
+      "languages": "",
+      "noindex": 0,
       "gap": "",
       "col_padding": "",
       "has_footer": 1,
-      "footer": "<div style=\"display: flex; flex-wrap: wrap; justify-content: space-between; padding: 40px 20px 10px; color: inherit; gap: 32px;\">\n  <div style=\"flex: 1.4; min-width: 240px;\">\n    ### Couple Hardwood Floors\n\n    <span style=\"color: hsl(var(--primary)); font-size: 0.8em; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;\">Family-Run · Licensed and Insured · Since 2015</span>\n\n    Hardwood and vinyl flooring installation, dustless sanding, refinishing and repair across Massachusetts, New Hampshire, Rhode Island and Maine.\n  </div>\n\n  <div style=\"flex: 1; min-width: 210px;\">\n    ### Contact\n\n    **Phone:** [(857) 253-1930](tel:+18572531930)<br />\n    **Email:** [info@couplehardwoodfloors.com](mailto:info@couplehardwoodfloors.com)<br />\n    **Based in:** Lynn, MA<br />\n    **Hours:** Mon – Sat, 8:00 AM – 4:00 PM\n  </div>\n\n  <div style=\"flex: 1; min-width: 190px;\">\n    ### Services\n\n    [Hardwood Installation](/services)<br />\n    [Luxury Vinyl Plank](/services)<br />\n    [Sanding and Refinishing](/services)<br />\n    [Custom Staining](/services)<br />\n    [Repair and Restoration](/services)<br />\n    [Stairs and Treads](/services)\n  </div>\n\n  <div style=\"flex: 0.8; min-width: 150px;\">\n    ### Company\n\n    [About Us](/about)<br />\n    [Gallery](/galery)<br />\n    [Projects](/projects)<br />\n    [Reviews](/reviews)<br />\n    [Free Quote](/get-a-quote)<br />\n    [Contact](/contact)\n  </div>\n</div>",
+      "footer": "<div style=\"display: flex; flex-wrap: wrap; justify-content: space-between; padding: 40px 20px 10px; color: inherit; gap: 32px;\">\r\n  <div style=\"flex: 1.4; min-width: 240px;\">\r\n    ### Couple Hardwood Floors\r\n\r\n    <span style=\"color: hsl(var(--primary)); font-size: 0.8em; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;\">Family-Run · Licensed and Insured · Since 2015</span>\r\n\r\n    Hardwood and vinyl flooring installation, dustless sanding, refinishing and repair across Massachusetts, New Hampshire, Rhode Island and Maine.\r\n  </div>\r\n\r\n  <div style=\"flex: 1; min-width: 210px;\">\r\n    ### Contact\r\n\r\n    **Phone:** [(857) 253-1930](tel:+18572531930)<br />\r\n    **Email:** [info@couplehardwoodfloors.com](mailto:info@couplehardwoodfloors.com)<br />\r\n    **Based in:** Lynn, MA<br />\r\n    **Hours:** Mon – Sat, 8:00 AM – 4:00 PM\r\n  </div>\r\n\r\n  <div style=\"flex: 1; min-width: 190px;\">\r\n    ### Services\r\n\r\n    [Hardwood Installation](/services)<br />\r\n    [Luxury Vinyl Plank](/services)<br />\r\n    [Sanding and Refinishing](/services)<br />\r\n    [Custom Staining](/services)<br />\r\n    [Repair and Restoration](/services)<br />\r\n    [Stairs and Treads](/services)\r\n  </div>\r\n\r\n  <div style=\"flex: 0.8; min-width: 150px;\">\r\n    ### Company\r\n\r\n    [About Us](/about)<br />\r\n    [Gallery](/galery)<br />\r\n    [Projects](/projects)<br />\r\n    [Reviews](/reviews)<br />\r\n    [Free Quote](/get-a-quote)<br />\r\n    [Contact](/contact)\r\n  </div>\r\n</div>",
       "has_copyright": 1,
-      "copyright": "<div style=\"text-align: center; padding: 20px; border-top: 1px solid rgba(128,128,128,0.3); color: inherit; font-size: 0.9em;\">\n  © 2026 **Couple Hardwood Floors**. All rights reserved. · Licensed and insured · Serving MA, NH, RI and ME\n\n  <span style=\"opacity: 0.6; font-size: 0.85em;\">Powered by </span><a href=\"https://loopar.build\" target=\"_blank\" style=\"color: inherit;\">Loopar</a>\n</div>",
+      "copyright": "<div style=\"text-align: center; padding: 20px; border-top: 1px solid rgba(128,128,128,0.3); color: inherit; font-size: 0.9em;\">\r\n  © 2026 **Couple Hardwood Floors**. All rights reserved. · Licensed and insured · Serving MA, NH, RI and ME\r\n\r\n  <span style=\"opacity: 0.6; font-size: 0.85em;\">Powered by </span><a href=\"https://loopar.build\" target=\"_blank\" style=\"color: inherit;\">Loopar</a>\r\n</div>",
       "fixed": 1,
       "logo_position": "left",
       "rounded": "full",
@@ -94,19 +98,6 @@
         {
           "parent_document": "App",
           "__document_status__": "Active",
-          "name": "vMvVqciX4an7eIE",
-          "page": "Couple Estimate",
-          "link": "Get a Quote",
-          "parent_menu": null,
-          "document_parent": null,
-          "document_parent_name": null,
-          "deleted_at": null,
-          "router_only": 0,
-          "__position__": 4
-        },
-        {
-          "parent_document": "App",
-          "__document_status__": "Active",
           "name": "YbIW8d5hURL7m83",
           "page": "Couple Contact",
           "link": "Contact",
@@ -115,7 +106,7 @@
           "document_parent_name": null,
           "deleted_at": null,
           "router_only": 0,
-          "__position__": 5
+          "__position__": 4
         },
         {
           "parent_document": "App",
@@ -128,7 +119,7 @@
           "document_parent_name": null,
           "deleted_at": null,
           "router_only": 0,
-          "__position__": 6
+          "__position__": 5
         },
         {
           "parent_document": "App",
@@ -141,7 +132,7 @@
           "document_parent_name": null,
           "deleted_at": null,
           "router_only": 0,
-          "__position__": 7
+          "__position__": 6
         }
       ],
       "menu_actions": [
