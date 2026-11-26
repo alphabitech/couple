@@ -2,7 +2,6 @@
 'use strict';
 
 import {CoreInstaller, loopar} from 'loopar';
-import {createCustomer} from '../loopar/modules/crm/customers.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -115,6 +114,7 @@ export default class installer extends CoreInstaller {
             if (found.length) return found[0].name;
         }
 
+        const {createCustomer} = await loopar.api('Customer');
         const name = await createCustomer({
             customer_name,
             customer_type: company ? 'Company' : 'Individual',

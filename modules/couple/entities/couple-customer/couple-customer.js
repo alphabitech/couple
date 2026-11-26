@@ -3,7 +3,6 @@
 
 import {BaseDocument, loopar, Op} from 'loopar';
 import {requestOwnerFilter} from 'loopar/core/auth/record-scope.js';
-import {customersByName, customerRow} from '../../../../../loopar/modules/crm/customers.js';
 
 /**
  * Couple Customer — the app's extension of the core Customer (crm).
@@ -16,6 +15,7 @@ export default class CoupleCustomer extends BaseDocument {
   async beforeSave() {
     this.customer = String(this.customer ?? '').trim();
     if (!this.customer) loopar.throw('Customer is required');
+    const {customerRow} = await loopar.api('Customer');
     if (!await customerRow(this.customer, ['name'])) loopar.throw(`Customer ${this.customer} does not exist`);
 
     // One Couple Customer per Customer: it is an extension, not a copy.
@@ -28,6 +28,7 @@ export default class CoupleCustomer extends BaseDocument {
     const list = [...new Set([...(names || [])].filter(Boolean).map(String))];
     if (!list.length) return {};
     const rows = await loopar.db.getAll('Couple Customer', ['name', 'customer'], {name: {[Op.in]: list}});
+    const {customersByName} = await loopar.api('Customer');
     const customers = await customersByName(rows.map(r => r.customer), ['customer_name']);
     return Object.fromEntries(rows.map(r => [r.name, customers.get(r.customer)?.customer_name || r.name]));
   }
@@ -60,6 +61,7 @@ export default class CoupleCustomer extends BaseDocument {
     if (scoped) condition = Object.keys(condition).length || Object.getOwnPropertySymbols(condition).length ? {[Op.and]: [condition, scoped]} : scoped;
 
     const rows = (await loopar.db.getAll('Couple Customer', ['name', 'customer'], condition)).slice(0, 20);
+    const {customersByName} = await loopar.api('Customer');
     const customers = await customersByName(rows.map(r => r.customer), ['customer_name', 'email']);
 
     return {

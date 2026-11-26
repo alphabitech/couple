@@ -2,7 +2,6 @@
 'use strict';
 
 import {BaseController, loopar, Op, portalIdentity} from 'loopar';
-import {createCustomer} from '../../../../../loopar/modules/crm/customers.js';
 import {botContext, verifyCaptcha} from 'loopar/core/document/web-form.js';
 import {loadCatalog} from './couple-quote.js';
 import {num} from '../../pricing-engine.js';
@@ -23,7 +22,7 @@ export default class CoupleQuoteController extends BaseController {
   // A quote is not "created by" the customer (the desk or the public form
   // creates it): its owner is the Couple Customer it belongs to. The logged-in
   // User reaches it through the core portal chain (User → Customer Contact →
-  // Customer, see loopar/core/auth/customer-scope.js) and then the Couple
+  // Customer, see loopar/core/auth/portal-scope.js) and then the Couple
   // Customers that extend those Customers — never by matching emails. Used
   // only when a grant on Couple Quote has scope 'own' (e.g. role "Web User" →
   // Couple Quote:view/list own).
@@ -31,7 +30,7 @@ export default class CoupleQuoteController extends BaseController {
 
   async #customerNamesOf(user) {
     if (!user) return [];
-    const {customers} = await portalIdentity(user);
+    const {subjects: customers} = await portalIdentity(user);
     if (!customers.length) return [];
     const rows = await loopar.db.getAll('Couple Customer', ['name'], {customer: {[Op.in]: [...customers]}});
     return rows.map(r => r.name);
@@ -133,6 +132,7 @@ export default class CoupleQuoteController extends BaseController {
     } else {
       const fullName = text(data.full_name || data.customer_name, 140);
       if (!fullName) loopar.throw('Full Name is required');
+      const {createCustomer} = await loopar.api('Customer');
       customer = await createCustomer({
         customer_name: fullName,
         customer_type: 'Individual',

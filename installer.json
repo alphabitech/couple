@@ -1,7 +1,10 @@
 {
   "App": {
     "name": "couple",
-    "version": "1.11.4"
+    "version": "1.11.5",
+    "requires": [
+      "erp"
+    ]
   },
   "documents": {
     "Entity:Module": {
@@ -13,11 +16,11 @@
     "App:couple": {
       "name": "couple",
       "description": "Couple Hard Woods Floor",
-      "version": "1.11.4",
+      "version": "1.11.5",
       "autor": "alfredrz2012@gmail.com",
       "icon": "Hammer",
       "is_template": 0,
-      "requires": "",
+      "requires": "erp",
       "logo": "[{\"name\":\"logo-dark-mob_lnskwk.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011783/logo-dark-mob_lnskwk.png\"}]",
       "logo_dark": "[{\"name\":\"logo-dark_frxxqg.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011777/logo-dark_frxxqg.png\"}]",
       "logo_mini": "[{\"name\":\"logo-dark-mob_lnskwk.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011783/logo-dark-mob_lnskwk.png\"}]",
@@ -228,7 +231,7 @@
       "disabled": 0,
       "description": "Reads everything in the Couple app; creates and edits only its own records."
     },
-    "Entity:Project": {
+    "Entity:Portfolio Project": {
       "__app__": "loopar"
     },
     "Entity:Project Category": {
@@ -242,7 +245,7 @@
       "icon": "",
       "description": ""
     },
-    "Project:Tatianas Construction": {
+    "Portfolio Project:Tatianas Construction": {
       "name": "Tatianas Construction",
       "title": "Tatiana's Construction",
       "slug": "tatianas-construction",
