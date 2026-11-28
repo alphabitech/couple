@@ -1,9 +1,9 @@
 {
   "App": {
     "name": "couple",
-    "version": "1.11.5",
+    "version": "2.0.0",
     "requires": [
-      "erp"
+      "flooring"
     ]
   },
   "documents": {
@@ -15,12 +15,12 @@
     },
     "App:couple": {
       "name": "couple",
-      "description": "Couple Hard Woods Floor",
-      "version": "1.11.5",
+      "description": "Couple Hardwood Floors website (management runs on the flooring app)",
+      "version": "2.0.0",
       "autor": "alfredrz2012@gmail.com",
       "icon": "Hammer",
       "is_template": 0,
-      "requires": "erp",
+      "requires": "flooring",
       "logo": "[{\"name\":\"logo-dark-mob_lnskwk.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011783/logo-dark-mob_lnskwk.png\"}]",
       "logo_dark": "[{\"name\":\"logo-dark_frxxqg.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011777/logo-dark_frxxqg.png\"}]",
       "logo_mini": "[{\"name\":\"logo-dark-mob_lnskwk.png\",\"type\":\"image\",\"src\":\"https://res.cloudinary.com/dgkwgmipj/image/upload/v1767011783/logo-dark-mob_lnskwk.png\"}]",
@@ -136,6 +136,32 @@
           "deleted_at": null,
           "router_only": 0,
           "__position__": 6
+        },
+        {
+          "parent_document": "App",
+          "__document_status__": "Active",
+          "name": "cpGetQuote0001",
+          "page": "Couple Contact",
+          "link": "Get a Quote",
+          "parent_menu": null,
+          "document_parent": null,
+          "document_parent_name": null,
+          "deleted_at": null,
+          "router_only": 1,
+          "__position__": 7
+        },
+        {
+          "parent_document": "App",
+          "__document_status__": "Active",
+          "name": "cpDocSigning01",
+          "page": "Document Signing",
+          "link": "sign",
+          "parent_menu": null,
+          "document_parent": null,
+          "document_parent_name": null,
+          "deleted_at": null,
+          "router_only": 1,
+          "__position__": 8
         }
       ],
       "menu_actions": [],
@@ -148,35 +174,11 @@
       "icon": "Hammer",
       "in_sidebar": 1
     },
-    "Entity:Couple Customer": {
-      "__root__": "/apps/couple/modules/couple/entities/couple-customer"
-    },
     "Entity:Menu Item": {
       "__app__": "loopar"
     },
     "Entity:Menu Action": {
       "__app__": "loopar"
-    },
-    "Entity:Resources": {
-      "__app__": "loopar"
-    },
-    "Entity:Entity": {
-      "__app__": "loopar"
-    },
-    "Entity:Couple Pricing Config": {
-      "__root__": "/apps/couple/modules/couple/entities/couple-pricing-config"
-    },
-    "Entity:Couple Quote": {
-      "__root__": "/apps/couple/modules/couple/entities/couple-quote"
-    },
-    "Entity:Couple Quote Line": {
-      "__root__": "/apps/couple/modules/couple/entities/couple-quote-line"
-    },
-    "Entity:Couple Work": {
-      "__root__": "/apps/couple/modules/couple/entities/couple-work"
-    },
-    "Entity:Couple Work Category": {
-      "__root__": "/apps/couple/modules/couple/entities/couple-work-category"
     },
     "Builder:Page Builder": {
       "__app__": "loopar"
@@ -186,9 +188,6 @@
     },
     "Page Builder:Couple Contact": {
       "__root__": "/apps/couple/modules/couple/pages/couple-contact"
-    },
-    "Page Builder:Couple Estimate": {
-      "__root__": "/apps/couple/modules/couple/pages/couple-estimate"
     },
     "Page Builder:Couple Galery": {
       "__root__": "/apps/couple/modules/couple/pages/couple-galery"
@@ -205,13 +204,7 @@
     "Page Builder:Couple Services": {
       "__root__": "/apps/couple/modules/couple/pages/couple-services"
     },
-    "Builder:Print Format Builder": {
-      "__app__": "loopar"
-    },
-    "Print Format Builder:Couple Quote Customer": {
-      "__root__": "/apps/couple/modules/couple/print-formats/couple-quote-customer"
-    },
-    "Entity:Letterhead": {
+    "Page Builder:Document Signing": {
       "__app__": "loopar"
     },
     "Entity:Role": {
@@ -510,12 +503,6 @@
     }
   },
   "postInstaller": {
-    "App:couple": "link",
-    "Entity:Couple Customer": "link",
-    "Entity:Couple Pricing Config": "link",
-    "Entity:Couple Quote": "link",
-    "Entity:Couple Quote Line": "link",
-    "Entity:Couple Work": "link",
-    "Entity:Couple Work Category": "link"
+    "App:couple": "link"
   }
 }
