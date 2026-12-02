@@ -1,7 +1,7 @@
 {
   "App": {
     "name": "couple",
-    "version": "2.0.5",
+    "version": "2.0.8",
     "requires": [
       "flooring"
     ]
@@ -19,7 +19,7 @@
     "App:couple": {
       "name": "couple",
       "description": "Couple Hardwood Floors website (management runs on the flooring app)",
-      "version": "2.0.5",
+      "version": "2.0.8",
       "autor": "alfredrz2012@gmail.com",
       "icon": "Hammer",
       "is_template": 0,
@@ -535,6 +535,23 @@
       "pricing_model": "hidden",
       "cta_label": "Get A Free Estimate",
       "cta_url": "/contact"
+    },
+    "Entity:Calendar": {
+      "__app__": "loopar"
+    },
+    "Calendar:Free Estimates": {
+      "name": "Free Estimates",
+      "color": "amber",
+      "disabled": 0,
+      "description": "In-home estimate visits booked by customers from the website contact page.",
+      "booking_enabled": 1,
+      "booking_days": "[\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\"]",
+      "booking_durations": "30, 60",
+      "booking_from": "08:00",
+      "booking_to": "16:00",
+      "booking_notice_hours": 24,
+      "booking_days_ahead": 30,
+      "booking_email": "info@couplehardwoodfloors.com"
     }
   },
   "postInstaller": {
