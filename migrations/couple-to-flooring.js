@@ -22,7 +22,9 @@
  *                          was SAVED (what the customer saw), with the
  *                          quote's state and dates.
  *   Signature Requests of couple quotes → the Quote.
- *   Couple Manager / Couple User holders → also Flooring Manager / User.
+ *   Couple Manager / Couple User holders → Flooring Manager (whoever
+ *                          managed couple) or Flooring User; the couple roles
+ *                          are taken away: only the Administrator edits the site.
  *
  * Old tables survive the update as orphans (the installer removes only the
  * entity records), so they are read with knex. They are dropped, together
@@ -31,7 +33,7 @@
  */
 
 import crypto from 'node:crypto';
-import { loopar, CHILD_POSITION_COLUMN } from 'loopar';
+import { loopar, CHILD_POSITION_COLUMN, PermissionManager } from 'loopar';
 
 const ESTIMATE = 'Flooring Estimate';
 const ESTIMATE_LINE = 'Flooring Estimate Line';
@@ -267,13 +269,19 @@ async function moveQuotes(customers) {
 
 async function moveRoles() {
   if (!(await has('User Role'))) return 0;
-  for (const [from, to] of Object.entries(ROLES)) {
+  const rows = await q()('User Role').whereIn('role', Object.keys(ROLES)).whereNull('__deleted_at__').select('name', 'user', 'role');
+  const users = [...new Set(rows.map((r) => r.user))];
+  for (const user of users) {
+    // One role per person: whoever managed couple manages flooring.
+    const held = new Set(rows.filter((r) => r.user === user).map((r) => r.role));
+    const to = held.has('Couple Manager') ? ROLES['Couple Manager'] : ROLES['Couple User'];
     if (!(await loopar.db.count('Role', to))) continue;
-    const holders = await q()('User Role').where({ role: from }).whereNull('__deleted_at__').select('user');
-    for (const { user } of holders) {
-      if (await q()('User Role').where({ user, role: to }).whereNull('__deleted_at__').first('id')) continue;
+    if (!(await q()('User Role').where({ user, role: to }).whereNull('__deleted_at__').first('id'))) {
       await loopar.db.insertRow('User Role', { name: `k${crypto.randomBytes(5).toString('hex').slice(0, 9)}`, user, role: to });
     }
+    // The site is edited by the Administrator only: staff keep the management roles.
+    for (const row of rows.filter((r) => r.user === user)) await loopar.db.deleteRow('User Role', row.name, { force: true });
+    await PermissionManager.reload(user).catch(() => {});
   }
   return 0;
 }
