@@ -56,22 +56,22 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const q = () => loopar.db.qx();
 // A knex SchemaBuilder accumulates statements: take a fresh one per call.
 const schema = () => q().schema;
-const has = async (table) => await schema().hasTable(table);
-const columns = async (table) => new Set(Object.keys(await q()(table).columnInfo()));
-const clean = (v) => String(v ?? '').trim().replace(/\s+/g, ' ');
-const alive = (query, cols) => (cols.has('__deleted_at__') ? query.whereNull('__deleted_at__') : query);
+const has = async (table?) => await schema().hasTable(table);
+const columns = async (table?) => new Set<any>(Object.keys(await q()(table).columnInfo()));
+const clean = (v?) => String(v ?? '').trim().replace(/\s+/g, ' ');
+const alive = (query?, cols?) => (cols.has('__deleted_at__') ? query.whereNull('__deleted_at__') : query);
 /** Only the keys the target table has (the old ones may carry orphan columns). */
-const fit = (row, cols, skip = ['id']) => Object.fromEntries(Object.entries(row).filter(([k]) => cols.has(k) && !skip.includes(k)));
+const fit = (row?, cols?, skip = ['id']) => Object.fromEntries(Object.entries(row).filter(([k]) => cols.has(k) && !skip.includes(k)));
 
 export async function moveCoupleToFlooring() {
   if (!(await has(OLD.quote)) && !(await has(OLD.work)) && !(await has(OLD.customer))) return;
-  if (!(await has(ESTIMATE)) || !loopar.getRef('Quote', false)) {
+  if (!(await has(ESTIMATE)) || !loopar.getRef('Quote')) {
     console.error('[couple migration] the flooring app and the erp must be installed first: nothing moved');
     return;
   }
 
   let failed = 0;
-  const step = async (label, fn) => {
+  const step = async (label?, fn?) => {
     try {
       failed += (await fn()) || 0;
     } catch (e) {
@@ -80,7 +80,7 @@ export async function moveCoupleToFlooring() {
     }
   };
 
-  const customers = new Map();
+  const customers = new Map<any, any>();
   await step('customers', async () => await mapCustomers(customers));
   const used = await usedCatalog();
   await step('price list', async () => await moveCatalog(used));
@@ -101,7 +101,7 @@ export async function moveCoupleToFlooring() {
 /* --------------------------------------------------------------- customers */
 
 /** Couple Customer name → { customer, client_category, lead_source }. Returns the failures. */
-async function mapCustomers(map) {
+async function mapCustomers(map?) {
   if (!(await has(OLD.customer))) return 0;
   const cols = await columns(OLD.customer);
   let failed = 0;
@@ -118,7 +118,7 @@ async function mapCustomers(map) {
 }
 
 /** A Customer for a Couple Customer row from before 1.9.0 (its own name/email columns). */
-async function customerFor(row) {
+async function customerFor(row?) {
   const company = clean(row.company);
   const person = clean(row.full_name);
   const rawEmail = clean(row.email).toLowerCase();
@@ -147,7 +147,7 @@ async function customerFor(row) {
 
 /** Works and categories the quotes still to migrate point at. */
 async function usedCatalog() {
-  const used = { works: new Set(), categories: new Set() };
+  const used = { works: new Set<any>(), categories: new Set<any>() };
   if (!(await has(OLD.line))) return used;
   for (const line of await q()(OLD.line).where({ parent_document: OLD.quote }).select('work', 'category')) {
     if (line.work) used.works.add(line.work);
@@ -156,10 +156,10 @@ async function usedCatalog() {
   return used;
 }
 
-async function moveCatalog(used) {
+async function moveCatalog(used?) {
   if (await has(OLD.category)) {
     const cols = await columns('Flooring Work Category');
-    const known = new Set((await q()('Flooring Work Category').select('name')).map((r) => r.name));
+    const known = new Set<any>((await q()('Flooring Work Category').select('name')).map((r) => r.name));
     for (const row of await alive(q()(OLD.category).select('*'), await columns(OLD.category))) {
       if (known.has(row.name) || !used.categories.has(row.name)) continue;
       await q()('Flooring Work Category').insert({ ...fit(row, cols), active: 0, __document_status__: 'Active' });
@@ -168,7 +168,7 @@ async function moveCatalog(used) {
 
   if (await has(OLD.work)) {
     const cols = await columns('Flooring Work');
-    const known = new Set((await q()('Flooring Work').select('name')).map((r) => r.name));
+    const known = new Set<any>((await q()('Flooring Work').select('name')).map((r) => r.name));
     let priced = 0;
     for (const row of await alive(q()(OLD.work).select('*'), await columns(OLD.work))) {
       if (known.has(row.name)) {
@@ -183,7 +183,7 @@ async function moveCatalog(used) {
 
   if (await has(OLD.rules)) {
     const cols = await columns('Flooring Pricing Config');
-    const known = new Set((await q()('Flooring Pricing Config').select('name')).map((r) => r.name));
+    const known = new Set<any>((await q()('Flooring Pricing Config').select('name')).map((r) => r.name));
     for (const row of await alive(q()(OLD.rules).select('*'), await columns(OLD.rules))) {
       if (!known.has(row.name)) continue; // the old option-based rules have no place in the flooring model
       const values = Object.fromEntries(RULE_FIELDS.filter((f) => cols.has(f) && row[f] !== undefined).map((f) => [f, row[f]]));
@@ -195,7 +195,7 @@ async function moveCatalog(used) {
 
 /* ------------------------------------------------------------------ quotes */
 
-async function moveQuotes(customers) {
+async function moveQuotes(customers?) {
   if (!(await has(OLD.quote))) return 0;
   const oldCols = await columns(OLD.quote);
   const estimateCols = await columns(ESTIMATE);
@@ -250,7 +250,7 @@ async function moveQuotes(customers) {
           discount_percent: estimate.discount_percent, deposit_percent: estimate.deposit_percent,
           notes: estimate.notes, terms: estimate.terms,
         });
-        const state = { status: row.status || 'Draft' };
+        const state: Record<string, any> = { status: row.status || 'Draft' };
         for (const column of ['sent_at', 'decided_at']) if (row[column]) state[column] = row[column];
         await q()('Quote').where({ name }).update(state);
         await q()(ESTIMATE).where({ id: estimate.id }).update({ quote: name, status: state.status });
@@ -270,10 +270,10 @@ async function moveQuotes(customers) {
 async function moveRoles() {
   if (!(await has('User Role'))) return 0;
   const rows = await q()('User Role').whereIn('role', Object.keys(ROLES)).whereNull('__deleted_at__').select('name', 'user', 'role');
-  const users = [...new Set(rows.map((r) => r.user))];
+  const users = [...new Set<any>(rows.map((r) => r.user))];
   for (const user of users) {
     // One role per person: whoever managed couple manages flooring.
-    const held = new Set(rows.filter((r) => r.user === user).map((r) => r.role));
+    const held = new Set<any>(rows.filter((r) => r.user === user).map((r) => r.role));
     const to = held.has('Couple Manager') ? ROLES['Couple Manager'] : ROLES['Couple User'];
     if (!(await loopar.db.count('Role', to))) continue;
     if (!(await q()('User Role').where({ user, role: to }).whereNull('__deleted_at__').first('id'))) {

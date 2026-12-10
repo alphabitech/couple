@@ -2,7 +2,7 @@
 'use strict';
 
 import {CoreInstaller} from 'loopar';
-import {moveCoupleToFlooring} from './migrations/couple-to-flooring.js';
+import {moveCoupleToFlooring} from './migrations/couple-to-flooring.ts';
 
 /**
  * Couple Hardwood Floors — the website of the business. Since 2.0.0 the app
